@@ -20,25 +20,43 @@
     city: 'Lahore, Pakistan'
   };
 
-  // Google Tag & CTA Event Tracking
-  function trackCtaClick(element) {
+  // Google Ads & DataLayer WhatsApp Conversion Tracking
+  var AW_CONVERSION_SEND_TO = 'AW-1004013405/gofHCLaltcEdEN2O4N4D';
+  var lastConversionTs = 0;
+
+  function trackCtaClick(element, overrideUrl) {
+    var href = overrideUrl || element.getAttribute('href') || '';
+    // Never count internal anchor scrolls or non-WhatsApp links as WhatsApp conversions
+    if (href.indexOf('wa.me') === -1 && href.indexOf('whatsapp.com') === -1) {
+      return;
+    }
+
     var label = element.getAttribute('data-cta-label') || element.innerText.trim() || 'WhatsApp CTA';
     var location = element.getAttribute('data-cta-location') || 'page_body';
-    var href = element.getAttribute('href') || '';
-    
-    // GTAG event
+    var now = Date.now();
+    var shouldFireConversion = (now - lastConversionTs) > 1000;
+    if (shouldFireConversion) {
+      lastConversionTs = now;
+    }
+
     if (typeof window.gtag === 'function') {
+      if (shouldFireConversion) {
+        window.gtag('event', 'conversion', {
+          send_to: AW_CONVERSION_SEND_TO,
+          transport_type: 'beacon'
+        });
+      }
       window.gtag('event', 'whatsapp_click', {
         event_category: 'conversion',
         event_label: label,
         cta_location: location,
         destination_url: href,
         page_url: window.location.href,
-        page_title: document.title
+        page_title: document.title,
+        transport_type: 'beacon'
       });
     }
 
-    // GTM DataLayer event
     if (window.dataLayer && Array.isArray(window.dataLayer)) {
       window.dataLayer.push({
         event: 'whatsapp_cta_click',
@@ -51,9 +69,9 @@
     }
   }
 
-  // Global CTA Click Delegator
+  // Global WhatsApp Link Click Delegator (handles genuine WhatsApp links only)
   document.addEventListener('click', function (e) {
-    var target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], [data-cta]');
+    var target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
     if (target) {
       trackCtaClick(target);
     }
@@ -192,6 +210,7 @@
         });
       }
       
+      trackCtaClick(this, waUrl);
       window.open(waUrl, '_blank');
     });
   }
@@ -230,6 +249,7 @@
         });
       }
 
+      trackCtaClick(this, waUrl);
       window.open(waUrl, '_blank');
     });
   }
