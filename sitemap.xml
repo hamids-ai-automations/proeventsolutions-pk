@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://proeventsolutions.pk/articles/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -489,6 +489,12 @@
   <url>
     <loc>https://proeventsolutions.pk/articles/cost-of-wedding-stage-decor-lahore/</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://proeventsolutions.pk/articles/top-outdoor-wedding-venues-in-lahore/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
