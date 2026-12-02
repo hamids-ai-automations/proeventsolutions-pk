@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://proeventsolutions.pk/articles/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -507,6 +507,12 @@
   <url>
     <loc>https://proeventsolutions.pk/articles/in-house-fabrication-vs-broker-event-planners/</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://proeventsolutions.pk/articles/podcast-studio-setup-costs-acoustic-design-lahore/</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
